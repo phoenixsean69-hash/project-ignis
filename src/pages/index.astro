@@ -1,17 +1,21 @@
 ---
-import Container from "@/components/container.astro";
-import Cta from "@/components/cta.astro";
-import Features from "@/components/features.astro";
-import Hero from "@/components/hero.astro";
-import Logos from "@/components/logos.astro";
-import Layout from "@/layouts/Layout.astro";
+import Layout from "../layouts/IgnisLayout.astro";
+const pillars = [
+ {n:"01", title:"Every citizen counts.", body:"Notice a suspected veld fire? Report it from a safe location to the relevant authorities. Early observations matter."},
+ {n:"02", title:"Science guides action.", body:"Ignis Nexus will investigate how wind, terrain and vegetation affect the direction and progression of wildfires."},
+ {n:"03", title:"Authorities lead response.", body:"We aim to connect community observations and validated fire intelligence with the people responsible for emergency response."}
+];
+const inputs = [{title:"Weather",body:"Wind, temperature and humidity"},{title:"Terrain",body:"Elevation and slope"},{title:"Vegetation",body:"Land cover and moisture"},{title:"Earth observation",body:"Satellite fire observations"}];
 ---
-
-<Layout title="">
-  <Container>
-    <Hero />
-    <Features />
-    <Logos />
-    <Cta />
-  </Container>
+<Layout>
+<div class="wrap">
+<section class="hero" aria-labelledby="hero-title"><div class="hero-copy"><p class="eyebrow">Zimbabwe / Climate resilience</p><h1 id="hero-title">Protecting our veld, together.</h1><p class="lead">Wildfires move fast. Project Ignis brings citizens, science and authorities together to protect lives, landscapes and livelihoods.</p><div class="actions"><a class="button primary" href="#join">Join the movement</a><a class="button report" href="/report/">Report a fire</a></div><p class="fine">Every citizen a guardian of the veld.</p></div><figure class="hero-figure"><img src="/images/veld.svg" width="876" height="581" alt="Stylised wooded veld and rolling hills" fetchpriority="high"/><figcaption>Veld-inspired landscape illustration</figcaption></figure></section>
+<section class="band" id="mission"><p class="eyebrow">01 / Our mission</p><div><h2>Our land. Our responsibility.</h2><p class="section-lead">Climate-amplified wildfires spread rapidly, yet predicting their direction and progression remains a challenge.</p><p>Project Ignis is an independent, emerging climate resilience movement, starting in Zimbabwe. We aim to make wildfire preparedness a shared responsibility, backed by science and community participation.</p></div></section>
+<section class="section" id="citizens"><p class="eyebrow">02 / A shared responsibility</p><h2>From observation to action.</h2><div class="three">{pillars.map(p => <article><span class="number">{p.n}</span><h3>{p.title}</h3><p>{p.body}</p></article>)}</div><p class="fine">EMA encourages communities to report fire outbreaks promptly to local leaders, EMA officers or police. <a href="https://ema.co.zw/zimbabwe-steps-up-the-fight-against-veld-fires/">Read EMA's guidance.</a></p></section>
+</div>
+<section id="nexus" class="dark-section"><div class="wrap nexus"><div><p class="eyebrow">03 / Our flagship technology</p><h2>Ignis Nexus</h2><p class="section-lead">Know where fire goes next.</p><p>A computational wildfire simulation and forecasting platform in concept development. We intend to model possible fire spread using geospatial data and numerical methods, then evaluate the results against historical observations.</p><p class="fine">Research-stage initiative. No operational forecasts or automated authority alerts are available yet.</p><a class="button light" href="#science">Explore the science</a></div><div class="inputs" aria-label="Proposed model inputs"><p class="eyebrow">Proposed simulation inputs</p>{inputs.map(i => <div><strong>{i.title}</strong><span>{i.body}</span></div>)}<div class="output"><strong>Ignis Nexus</strong><span>Potential fire progression and uncertainty</span></div></div></div></section>
+<div class="wrap">
+<section id="science" class="section"><p class="eyebrow">04 / Research & development</p><h2>Science for a changing climate.</h2><div class="three"><article><span class="number">01</span><h3>Fire behaviour</h3><p>Investigate computational models for fire progression across diverse African landscapes.</p></article><article><span class="number">02</span><h3>Geospatial intelligence</h3><p>Explore weather, elevation, vegetation and satellite observations as inputs to models.</p></article><article><span class="number">03</span><h3>Validation & resilience</h3><p>Compare historical wildfire records, test uncertainty and work toward responsible decision support.</p></article></div><div class="source-links"><a href="https://firms.modaps.eosdis.nasa.gov/">NASA FIRMS</a><a href="https://cds.climate.copernicus.eu/">Copernicus Climate Data Store</a><a href="https://esa-worldcover.org/">ESA WorldCover</a></div></section>
+<section id="join" class="band join"><p class="eyebrow">05 / Join Project Ignis</p><div><h2>The veld belongs to all of us.</h2><p class="section-lead">Citizens, farmers, researchers, community leaders and emergency responders all have a part to play.</p><p>Help shape our research, share local knowledge or discuss collaboration. Connect with the founder to express interest.</p><div class="actions"><a class="button primary" href="https://zw.linkedin.com/in/sean-mutandi-586a07347">Get involved on LinkedIn</a><a class="button secondary" href="/report/">Learn how to report a fire</a></div></div></section>
+</div>
 </Layout>

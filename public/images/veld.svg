@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 876 581" role="img" aria-label="Stylised illustration of wooded veld and rolling hills">
+<rect width="876" height="581" fill="#e7e8d8"/>
+<circle cx="680" cy="106" r="54" fill="#d5c49c"/>
+<path d="M0 300L105 218 170 242 282 141 345 180 400 164 515 263 623 193 760 248 876 170V581H0Z" fill="#a5b28a"/>
+<path d="M0 350Q123 258 231 308T447 319Q602 227 876 315V581H0Z" fill="#71865a"/>
+<path d="M0 418Q188 294 361 399T876 353V581H0Z" fill="#526b3e"/>
+<path d="M0 480Q178 433 335 475T656 463Q770 417 876 454V581H0Z" fill="#233c29"/>
+<g fill="#344d33" stroke="#344d33" stroke-width="5"><path d="M155 448v-72m-22 24 22 14 23-20M706 421v-84m-26 28 26 16 23-23" fill="none"/><path d="M93 382Q105 354 140 353Q165 336 187 353Q211 354 219 382ZM643 345Q657 317 691 316Q719 296 745 318Q770 320 782 345Z" stroke="none"/></g>
+<g stroke="#d5c49c" stroke-width="3" opacity=".75" fill="none"><path d="M28 581l-6-58m6 35 19-24M83 581l12-44m-4 21-18-17M265 581l-8-67m8 39 20-24M390 581l9-51m-3 27-20-17M540 581l-9-52m9 23 18-16M814 581l13-68m-8 42-20-22M852 581l-4-45"/></g>
+</svg>

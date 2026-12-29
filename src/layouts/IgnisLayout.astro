@@ -1,0 +1,15 @@
+---
+import "@fontsource-variable/inter";
+import "@fontsource-variable/bricolage-grotesque";
+import "../styles/ignis.css";
+const { title = "Project Ignis | Protecting our veld, together.", description = "A Zimbabwe-born climate resilience initiative connecting citizens, wildfire science and authorities." } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content={description}/><meta name="theme-color" content="#233c29"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><link rel="icon" href="/favicon.svg" type="image/svg+xml"/><title>{title}</title></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap nav"><a class="brand" href="/"><img src="/favicon.svg" width="38" height="38" alt=""/><span>PROJECT<br/>IGNIS</span></a><nav aria-label="Main navigation"><a href="/#mission">Our mission</a><a href="/#nexus">Ignis Nexus</a><a href="/#science">Research</a><a href="/#join">Join the movement</a></nav><a class="button report" href="/report/">Report a fire</a></div></header>
+<main id="main"><slot/></main>
+<footer class="site-footer"><div class="wrap footer-grid"><div><a class="brand" href="/">PROJECT IGNIS</a><p>Every citizen a guardian of the veld.</p></div><div><strong>Explore</strong><a href="/#mission">Our mission</a><a href="/#nexus">Ignis Nexus</a><a href="/report/">Report a fire</a></div><div><strong>Connect</strong><a href="https://zw.linkedin.com/in/sean-mutandi-586a07347">Founder on LinkedIn</a><span>Zimbabwe · Climate resilience initiative</span></div></div><div class="wrap footnote">Independent initiative · Not an emergency dispatch service or government agency.</div></footer>
+</body></html>
