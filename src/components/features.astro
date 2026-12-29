@@ -4,51 +4,44 @@ import { Icon } from "astro-icon/components";
 
 const features = [
   {
-    title: "Bring Your Own Framework",
-    description:
-      "Build your site using React, Svelte, Vue, Preact, web components, or just plain ol' HTML + JavaScript.",
-    icon: "bx:bxs-briefcase",
+    "title": "Citizen participation",
+    "description": "Report suspected veld fires from a safe location. Every responsible citizen has a role.",
+    "icon": "bx:bxs-user"
   },
   {
-    title: "100% Static HTML, No JS",
-    description:
-      "Astro renders your entire page to static HTML, removing all JavaScript from your final build by default.",
-    icon: "bx:bxs-window-alt",
+    "title": "Early detection",
+    "description": "Bring community observations and satellite fire detections together for assessment.",
+    "icon": "bx:bxs-file-find"
   },
   {
-    title: "On-Demand Components",
-    description:
-      "Need some JS? Astro can automatically hydrate interactive components when they become visible on the page.  ",
-    icon: "bx:bxs-data",
+    "title": "Ignis Nexus",
+    "description": "Our proposed simulation engine will investigate where wildfires may spread next.",
+    "icon": "bx:bxs-data"
   },
   {
-    title: "Broad Integration",
-    description:
-      "Astro supports TypeScript, Scoped CSS, CSS Modules, Sass, Tailwind, Markdown, MDX, and any other npm packages.",
-    icon: "bx:bxs-bot",
+    "title": "Climate science",
+    "description": "Study changing weather, vegetation moisture and wildfire risk.",
+    "icon": "bx:bxs-window-alt"
   },
   {
-    title: "SEO Enabled",
-    description:
-      "Automatic sitemaps, RSS feeds, pagination and collections take the pain out of SEO and syndication. It just works!",
-    icon: "bx:bxs-file-find",
+    "title": "Authority coordination",
+    "description": "Develop trusted reporting and alert channels with the responsible authorities.",
+    "icon": "bx:bxs-briefcase"
   },
   {
-    title: "Community",
-    description:
-      "Astro is an open source project powered by hundreds of contributors making thousands of individual contributions.",
-    icon: "bx:bxs-user",
-  },
+    "title": "Community resilience",
+    "description": "Support preparedness, education and the protection of lives and landscapes.",
+    "icon": "bx:bxs-bot"
+  }
 ];
 ---
 
-<div class="mt-16 md:mt-0">
+<div id="mission" class="mt-16 md:mt-0">
   <h2 class="text-4xl lg:text-5xl font-bold lg:tracking-tight">
-    Everything you need to start a website
+    Every citizen a guardian of the veld.
   </h2>
-  <p class="text-lg mt-4 text-slate-600">
-    Astro comes batteries included. It takes the best parts of state-of-the-art
-    tools and adds its own innovations.
+  <p class="text-lg mt-4 text-[#495b43]">
+    Climate-amplified wildfires spread rapidly, yet predicting their direction and progression remains a challenge.
   </p>
 </div>
 
@@ -56,12 +49,12 @@ const features = [
   {
     features.map((item) => (
       <div class="flex gap-4 items-start">
-        <div class="mt-1 bg-black rounded-full  p-2 w-8 h-8 shrink-0">
+        <div class="mt-1 bg-[#233c29] rounded-full  p-2 w-8 h-8 shrink-0">
           <Icon class="text-white" name={item.icon} />
         </div>
         <div>
           <h3 class="font-semibold text-lg">{item.title}</h3>{" "}
-          <p class="text-slate-500 mt-2 leading-relaxed">{item.description}</p>
+          <p class="text-[#526b3e] mt-2 leading-relaxed">{item.description}</p>
         </div>
       </div>
     ))

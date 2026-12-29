@@ -27,12 +27,4 @@
   }
 }
 
-/*
-  Tailwind CSS v4 defaults buttons to the UA cursor; restore v3's pointer.
-*/
-@layer base {
-  button:not(:disabled),
-  [role='button']:not(:disabled) {
-    cursor: pointer;
-  }
-}
+@layer base { body { background: #f7f7ef; color: #233c29; } }
