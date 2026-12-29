@@ -1,0 +1,42 @@
+---
+import Link from "@/components/ui/link.astro";
+const { full = false } = Astro.props;
+const stats = [
+  {label: "Hectares burned", value: "837,511", context: "15% lower than 2025"},
+  {label: "Recorded veld fires", value: "2,777", context: "7.34% fewer than 2025"},
+  {label: "Lives lost", value: "6", context: "Twice the 2025 figure"},
+  {label: "Square kilometres burned", value: "8,375", context: "Converted from hectares"},
+];
+const comparison = [{year:2025, area:985314.73, incidents:2997, deaths:3},{year:2026, area:837510.52, incidents:2777, deaths:6}];
+const earlier = [{year:2023, area:858361.9, incidents:3717, deaths:1},{year:2024, area:982964.33, incidents:4554, deaths:3}];
+const provinces = [{name:"Mashonaland West",share:30.81},{name:"Matabeleland North",share:20.65},{name:"Matabeleland South",share:15.32},{name:"Other provinces combined",share:33.22}];
+const fmt = (n:number) => Math.round(n).toLocaleString("en-GB");
+const sources = {"zimstat": "https://www.zimstat.co.zw/wp-content/uploads/production/environment/2026/Extreme%20Events%20and%20Disasters%20Report%202024.pdf#page=7", "ema2026": "https://thesunnews.co.zw/2026/12/07/veldfire-deaths-double-despite-decline-in-fires-ema-warns/", "ipcc": "https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-12/", "ema": "https://ema.co.zw/zimbabwe-steps-up-the-fight-against-veld-fires/", "firms": "https://firms.modaps.eosdis.nasa.gov/", "gwis": "https://gwis.jrc.ec.europa.eu/about-gwis/technical-background/active-fire-detection", "cds": "https://cds.climate.copernicus.eu/", "worldcover": "https://esa-worldcover.org/"};
+---
+<section id="wildfire-data" class="mt-16 md:mt-24 scroll-mt-8" aria-labelledby="data-heading">
+  <p class="text-sm font-semibold uppercase tracking-wider text-[#526b3e]">Zimbabwe in numbers</p>
+  <h2 id="data-heading" class="text-3xl lg:text-4xl font-bold lg:tracking-tight mt-3">The cost of uncontrolled veld fires.</h2>
+  <p class="text-lg mt-4 text-[#495b43] max-w-3xl">The 2026 fire restriction period ended on 30 November. Less land burned than in 2025, but more lives were lost. Prevention and timely response remain essential.</p>
+  <div class="grid grid-cols-2 lg:grid-cols-4 mt-8 border border-[#c2cbb5] bg-[#eef0e5] divide-x divide-[#c2cbb5]">
+    {stats.map((item) => <div class="p-4 md:p-6"><p class="text-sm text-[#495b43]">{item.label}</p><p class="mt-2 text-3xl md:text-4xl font-bold tracking-tight tabular-nums">{item.value}</p><p class="mt-3 text-sm text-[#495b43]">{item.context}</p></div>)}
+  </div>
+  <p class="text-sm mt-3 text-[#495b43]">Source: <a class="underline" href={sources.ema2026}>EMA assessment, reported 7 December 2026</a>. Area rounded to whole units. Not a live counter.</p>
+  <div class="grid md:grid-cols-2 gap-8 lg:gap-12 mt-12">
+    <div class="border border-[#c2cbb5] p-5 md:p-7">
+      <h3 class="text-xl font-semibold">Land burned by season</h3><p class="text-sm text-[#495b43] mt-2">Restriction-period comparison, hectares</p>
+      {comparison.map((item) => <div class="mt-6"><div class="flex justify-between gap-2 text-sm font-medium"><span>{item.year}</span><span>{fmt(item.area)} ha</span></div><div class="h-6 bg-[#e6e9da] mt-2"><div class="h-full bg-[#526b3e]" style={`width:${item.area/1000000*100}%`}></div></div></div>)}
+      <p class="text-sm mt-6 text-[#495b43]">2026: 2,777 incidents versus 2,997 in 2025.</p>
+    </div>
+    <div class="border border-[#c2cbb5] p-5 md:p-7">
+      <h3 class="text-xl font-semibold">Where land burned</h3><p class="text-sm text-[#495b43] mt-2">Share of national burned area, 2026</p>
+      {provinces.map((item) => <div class="mt-4"><div class="flex justify-between gap-2 text-sm"><span>{item.name}</span><span class="tabular-nums">{item.share.toFixed(2)}%</span></div><div class="h-3 bg-[#e6e9da] mt-2"><div class="h-full bg-[#526b3e]" style={`width:${item.share}%`}></div></div></div>)}
+      <p class="mt-4 text-sm text-[#495b43]">Other provinces: calculated remainder.</p>
+    </div>
+  </div>
+  {full ? <div class="mt-12 space-y-8">
+    <h3 class="text-2xl font-bold">Historical records and methodology</h3>
+    {[{title:"2023–2024 national figures",rows:earlier,source:sources.zimstat,note:"ZIMSTAT, Extreme Events and Disasters Report 2024, table 2 (EMA Fire Report 2024)."},{title:"2025–2026 restriction-period comparison",rows:comparison,source:sources.ema2026,note:"EMA's 2026 assessment as reported on 7 December 2026; 2026 period: 31 July to 30 November."}].map(group => <div><h4 class="text-lg font-semibold">{group.title}</h4><div class="overflow-x-auto mt-3"><table class="w-full text-sm text-left border border-[#c2cbb5]"><thead class="bg-[#e6e9da]"><tr>{["Year","Area (ha)","Incidents","Deaths"].map(label=><th scope="col" class="p-3">{label}</th>)}</tr></thead><tbody>{group.rows.map(row=><tr class="border-t border-[#c2cbb5]"><th scope="row" class="p-3">{row.year}</th><td class="p-3 tabular-nums">{fmt(row.area)}</td><td class="p-3 tabular-nums">{fmt(row.incidents)}</td><td class="p-3 tabular-nums">{row.deaths}</td></tr>)}</tbody></table></div><p class="text-sm mt-2 text-[#495b43]"><a class="underline" href={group.source}>{group.note}</a></p></div>)}
+    <p class="text-[#495b43]">Reporting windows and methods may differ across publications. These two comparisons are intentionally separate; the figures are not a continuous harmonised annual time series. Individual fires cannot be attributed to climate change from these totals alone.</p>
+    <div class="flex gap-3 flex-wrap"><Link href="/data/veld-fires.csv" style="outline">Download source data (CSV)</Link><Link href={sources.firms} style="outline">NASA active fire map</Link></div>
+  </div> : <div class="mt-6 flex flex-wrap gap-3"><Link href="/data/" style="outline">Explore wildfire data</Link><Link href={sources.firms} style="outline">View NASA fire observations</Link></div>}
+</section>
