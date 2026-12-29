@@ -1,0 +1,146 @@
+[
+  {
+    "name": "terrain",
+    "label": "Terrain",
+    "group": "Lab",
+    "file": "icons/terrain.svg"
+  },
+  {
+    "name": "fuel-layer",
+    "label": "Fuel layer",
+    "group": "Lab",
+    "file": "icons/fuel-layer.svg"
+  },
+  {
+    "name": "fuel-moisture",
+    "label": "Fuel moisture",
+    "group": "Lab",
+    "file": "icons/fuel-moisture.svg"
+  },
+  {
+    "name": "wind-field",
+    "label": "Wind field",
+    "group": "Lab",
+    "file": "icons/wind-field.svg"
+  },
+  {
+    "name": "atmosphere",
+    "label": "Atmosphere",
+    "group": "Lab",
+    "file": "icons/atmosphere.svg"
+  },
+  {
+    "name": "simulation-run",
+    "label": "Simulation run",
+    "group": "Lab",
+    "file": "icons/simulation-run.svg"
+  },
+  {
+    "name": "forecast-ensemble",
+    "label": "Forecast ensemble",
+    "group": "Lab",
+    "file": "icons/forecast-ensemble.svg"
+  },
+  {
+    "name": "model-validation",
+    "label": "Model validation",
+    "group": "Lab",
+    "file": "icons/model-validation.svg"
+  },
+  {
+    "name": "satellite-detection",
+    "label": "Satellite detection",
+    "group": "Geospatial",
+    "file": "icons/satellite-detection.svg"
+  },
+  {
+    "name": "thermal-anomaly",
+    "label": "Thermal anomaly",
+    "group": "Geospatial",
+    "file": "icons/thermal-anomaly.svg"
+  },
+  {
+    "name": "observed-perimeter",
+    "label": "Observed perimeter",
+    "group": "Geospatial",
+    "file": "icons/observed-perimeter.svg"
+  },
+  {
+    "name": "forecast-area",
+    "label": "Forecast area",
+    "group": "Geospatial",
+    "file": "icons/forecast-area.svg"
+  },
+  {
+    "name": "burned-area",
+    "label": "Burned area",
+    "group": "Geospatial",
+    "file": "icons/burned-area.svg"
+  },
+  {
+    "name": "settlement-exposure",
+    "label": "Settlement exposure",
+    "group": "Geospatial",
+    "file": "icons/settlement-exposure.svg"
+  },
+  {
+    "name": "study-area",
+    "label": "Study area",
+    "group": "Geospatial",
+    "file": "icons/study-area.svg"
+  },
+  {
+    "name": "jurisdiction",
+    "label": "Jurisdiction",
+    "group": "Geospatial",
+    "file": "icons/jurisdiction.svg"
+  },
+  {
+    "name": "citizen-observation",
+    "label": "Citizen observation",
+    "group": "Command & Citizen",
+    "file": "icons/citizen-observation.svg"
+  },
+  {
+    "name": "unverified-report",
+    "label": "Unverified report",
+    "group": "Command & Citizen",
+    "file": "icons/unverified-report.svg"
+  },
+  {
+    "name": "verified-incident",
+    "label": "Verified incident",
+    "group": "Command & Citizen",
+    "file": "icons/verified-incident.svg"
+  },
+  {
+    "name": "wildfire-incident",
+    "label": "Wildfire incident",
+    "group": "Command & Citizen",
+    "file": "icons/wildfire-incident.svg"
+  },
+  {
+    "name": "authority-alert",
+    "label": "Authority alert",
+    "group": "Command & Citizen",
+    "file": "icons/authority-alert.svg"
+  },
+  {
+    "name": "alert-acknowledged",
+    "label": "Alert acknowledged",
+    "group": "Command & Citizen",
+    "file": "icons/alert-acknowledged.svg"
+  },
+  {
+    "name": "offline-report",
+    "label": "Offline report",
+    "group": "Command & Citizen",
+    "file": "icons/offline-report.svg"
+  },
+  {
+    "name": "safe-distance",
+    "label": "Safe distance",
+    "group": "Command & Citizen",
+    "file": "icons/safe-distance.svg"
+  }
+]
