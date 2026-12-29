@@ -28,3 +28,145 @@
 }
 
 @layer base { body { background: #f7f7ef; color: #233c29; } }
+
+
+/* IGNIS EARTH PALETTE START */
+
+:root {
+    --ignis-sand: #f3efe6;
+    --ignis-paper: #faf7f1;
+    --ignis-green: #2f4a3a;
+    --ignis-olive: #6e7b4e;
+    --ignis-brown: #7a5c43;
+    --ignis-orange: #b85c2e;
+    --ignis-red: #7e2f2f;
+    --ignis-text: #22201c;
+    --ignis-border: #c9bba7;
+}
+
+body {
+    background: var(--ignis-sand);
+    color: var(--ignis-text);
+}
+
+h1, h2, h3, h4 {
+    color: #352a22;
+}
+
+header {
+    border-color: var(--ignis-border);
+}
+
+header nav a:hover {
+    color: var(--ignis-red);
+}
+
+main h1 {
+    color: var(--ignis-green);
+}
+
+a[href^="mailto:seanmutandi406@gmail.com"] {
+    background-color: var(--ignis-green);
+    border-color: var(--ignis-green);
+    color: #ffffff;
+}
+
+a[href^="mailto:seanmutandi406@gmail.com"]:hover {
+    background-color: #233c29;
+    color: #ffffff;
+}
+
+a[href="/report/"],
+a[href="/report"] {
+    background-color: #a84d28;
+    border-color: #a84d28;
+    color: #ffffff;
+}
+
+a[href="/report/"]:hover,
+a[href="/report"]:hover {
+    background-color: var(--ignis-red);
+    border-color: var(--ignis-red);
+    color: #ffffff;
+}
+
+#mission {
+    color: var(--ignis-text);
+}
+
+#mission h2 {
+    color: var(--ignis-green);
+}
+
+#nexus {
+    color: var(--ignis-brown);
+}
+
+#nexus h2 {
+    color: var(--ignis-brown);
+}
+
+#wildfire-data h2 {
+    color: var(--ignis-red);
+}
+
+#wildfire-data .grid.divide-x > div:nth-child(1) {
+    background-color: #faf7f1;
+}
+
+#wildfire-data .grid.divide-x > div:nth-child(2) {
+    background-color: #e9ebdf;
+}
+
+#wildfire-data .grid.divide-x > div:nth-child(3) {
+    background-color: #efdfd9;
+}
+
+#wildfire-data .grid.divide-x > div:nth-child(3) p:nth-child(2) {
+    color: var(--ignis-red);
+}
+
+#wildfire-data .grid.divide-x > div:nth-child(4) {
+    background-color: #e9dfd0;
+}
+
+#climate-science article {
+    background-color: var(--ignis-paper);
+    border-color: var(--ignis-border);
+}
+
+#climate-science h2 {
+    color: var(--ignis-green);
+}
+
+#citizen-action h2 {
+    color: var(--ignis-red);
+}
+
+#join {
+    background-color: var(--ignis-brown);
+    color: var(--ignis-paper);
+}
+
+#join h2,
+#join p {
+    color: var(--ignis-paper);
+}
+
+#join a[href^="mailto:"] {
+    background-color: var(--ignis-paper);
+    color: #352a22;
+    border-color: var(--ignis-paper);
+}
+
+#join a[href^="mailto:"]:hover {
+    background-color: #e9dfd0;
+    color: #352a22;
+}
+
+footer {
+    border-color: var(--ignis-border);
+    color: var(--ignis-brown);
+}
+
+/* IGNIS EARTH PALETTE END */
