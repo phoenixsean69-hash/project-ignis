@@ -259,3 +259,135 @@ svg {
 }
 
 /* IGNIS GREEN HIERARCHY END */
+
+
+/* IGNIS BUTTON BORDERLESS START */
+
+/* General buttons: no borders */
+button,
+.button,
+[role="button"],
+a.button,
+.toolbar button,
+.map-toolbar button,
+.subtoolbar button,
+.timeline-bar button,
+.panel-header button {
+  border: none !important;
+  outline: none;
+  box-shadow: none !important;
+}
+
+/* Keep filled appearance instead of boxed appearance */
+button,
+.button,
+[role="button"],
+a.button {
+  background: var(--nx-toolbar, #313a31) !important;
+  color: var(--nx-text, #e6ebe2) !important;
+}
+
+/* Hover states */
+button:hover,
+.button:hover,
+[role="button"]:hover,
+a.button:hover,
+.toolbar button:hover,
+.map-toolbar button:hover,
+.subtoolbar button:hover {
+  background: var(--nx-hover, #3d4b3f) !important;
+}
+
+/* Active / selected buttons */
+button[aria-pressed="true"],
+button[aria-selected="true"],
+.button.active,
+.tab.active,
+.workspace-tab.active,
+.lab-tab.active {
+  border: none !important;
+  background: var(--nx-active, #465842) !important;
+  color: #f4f7f0 !important;
+}
+
+/* Workspace tabs: no border, use fill only */
+button[role="tab"],
+.tab,
+.workspace-tab,
+.lab-tab {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+button[role="tab"]:hover,
+.tab:hover,
+.workspace-tab:hover,
+.lab-tab:hover {
+  background: var(--nx-hover, #3d4b3f) !important;
+}
+
+button[role="tab"][aria-selected="true"],
+.tab.active,
+.workspace-tab.active,
+.lab-tab.active {
+  background: var(--nx-active, #465842) !important;
+  color: #f4f7f0 !important;
+}
+
+/* Explorer / inspector utility buttons */
+.explorer-panel button,
+.inspector-panel button,
+.panel button {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Prominent action buttons like Import GeoJSON */
+button.primary,
+.button-primary,
+button[type="submit"] {
+  border: none !important;
+  background: var(--nx-active, #465842) !important;
+  color: #f4f7f0 !important;
+}
+
+button.primary:hover,
+.button-primary:hover,
+button[type="submit"]:hover {
+  background: var(--nx-active-2, #556a4e) !important;
+}
+
+/* Keep form fields bordered */
+input,
+select,
+textarea {
+  border: 1px solid var(--nx-border-soft, #474f45) !important;
+}
+
+/* Keep panel and structural borders intact */
+aside,
+.sidebar,
+.left-panel,
+.right-panel,
+.explorer-panel,
+.inspector-panel,
+.panel,
+.map-frame,
+.viewport-frame,
+.canvas-frame,
+.workspace-canvas {
+  border-color: var(--nx-border, #55604f) !important;
+}
+
+/* Accessibility: visible keyboard focus without permanent button borders */
+button:focus-visible,
+.button:focus-visible,
+[role="button"]:focus-visible,
+a.button:focus-visible {
+  outline: 2px solid var(--nx-accent-soft, #6f8d57) !important;
+  outline-offset: 2px;
+  box-shadow: none !important;
+}
+
+/* IGNIS BUTTON BORDERLESS END */
