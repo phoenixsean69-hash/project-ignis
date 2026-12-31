@@ -1,0 +1,12 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {prepareSelection,worldPixel,decodeHeight,tilePlan,meshSelection,gridElevation,toObj} from '../apps/lab/src/terrain-core.ts';
+const square=[[31.30,-17.30],[31.32,-17.30],[31.32,-17.32],[31.30,-17.32]];
+const concave=[[31.30,-17.30],[31.32,-17.30],[31.32,-17.31],[31.31,-17.31],[31.31,-17.32],[31.30,-17.32]];
+const sample=s=>Array.from({length:(s.nx+1)*(s.ny+1)},(_,i)=>1000+(i%(s.nx+1))*2);
+test('terrarium decodes metres including negatives',()=>{assert.equal(decodeHeight(128,0,128),.5);assert.equal(decodeHeight(127,255,0),-1);assert.deepEqual(worldPixel(0,0,0),[128,128]);});
+test('selection rejects invalid, duplicate, self-crossing and huge polygons',()=>{assert.throws(()=>prepareSelection(square.slice(0,2)));assert.throws(()=>prepareSelection([square[0],square[2],square[1],square[3]]));assert.throws(()=>prepareSelection([square[0],square[1],square[1],square[2],square[3]]));assert.throws(()=>prepareSelection([[0,0],[1,0],[1,1],[0,1]]));});
+test('closed and reversed rings preserve shape; tile budget bounded',()=>{const s=prepareSelection([...square,square[0]]);assert.equal(s.boundary.length,4);assert.equal(s.ears.length,2);assert.ok(tilePlan(s).tiles.length<=24);const big=prepareSelection([[31,-17],[31.4,-17],[31.4,-17.4],[31,-17.4]],128);assert.ok(tilePlan(big).tiles.length<=24);assert.equal(prepareSelection([...square].reverse()).ears.length,2);});
+test('bilinear interpolation and incomplete input rejection',()=>{assert.equal(gridElevation([0,10,20,30],1,1,.5,.5),15);assert.throws(()=>meshSelection(prepareSelection(square,16),[1,2]));});
+test('clipped concave mesh covers selected polygon, not the bounding rectangle',()=>{const s=prepareSelection(concave,24),m=meshSelection(s,sample(s));assert.ok(Math.abs(m.area/s.width/s.height-.75)<1e-7);assert.ok(m.indices.every(i=>i>=0&&i<m.positions.length/3));for(let i=0;i<m.positions.length;i+=3){const u=m.positions[i]/s.width+.5,v=m.positions[i+2]/s.height+.5;assert.ok(!(u>.50000001&&v>.50000001));}assert.ok(m.min>=1000&&m.max>m.min);});
+test('OBJ uses absolute source elevation, not display exaggeration',()=>{const s=prepareSelection(square,8),m=meshSelection(s,sample(s)),obj=toObj(m,s);assert.ok(obj.includes('Units: metres'));assert.match(obj,/^v .* 1000\.0000 /m);assert.equal(obj.split('\n').filter(l=>l.startsWith('f ')).length,m.indices.length/3);});
