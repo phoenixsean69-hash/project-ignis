@@ -18,3 +18,244 @@ summary .icon-label{vertical-align:middle}
 .check-item .icon-label{gap:4px}
 .check-item .nexus-glyph{width:13px;height:13px}
 .empty-state .nexus-glyph{color:var(--muted)}
+
+
+/* IGNIS GREEN HIERARCHY START */
+
+:root {
+  --nx-shell: #202722;
+  --nx-topbar: #262e28;
+  --nx-workspace-strip: #2b332d;
+  --nx-panel: #242c26;
+  --nx-panel-2: #293229;
+  --nx-toolbar: #313a31;
+  --nx-surface: #343d34;
+  --nx-surface-2: #39443a;
+  --nx-active: #465842;
+  --nx-active-2: #556a4e;
+  --nx-hover: #3d4b3f;
+  --nx-border: #55604f;
+  --nx-border-soft: #474f45;
+  --nx-text: #e6ebe2;
+  --nx-muted: #b8c0b3;
+  --nx-accent: #90b36d;
+  --nx-accent-soft: #6f8d57;
+  --nx-input: #1f2621;
+  --nx-canvas-frame: #2a312a;
+}
+
+html, body {
+  background: var(--nx-shell) !important;
+  color: var(--nx-text) !important;
+}
+
+/* app shell / outer chrome */
+.app-shell,
+.lab-shell,
+.workspace-shell,
+.nexus-shell,
+main {
+  background: var(--nx-shell) !important;
+  color: var(--nx-text) !important;
+}
+
+/* top header */
+header,
+.topbar,
+.app-topbar,
+.workspace-topbar,
+.nexus-topbar {
+  background: var(--nx-topbar) !important;
+  border-color: var(--nx-border) !important;
+  color: var(--nx-text) !important;
+}
+
+/* workspace tabs strip */
+.workspace-tabs,
+.lab-tabs,
+.tabs-row,
+nav[aria-label="Workspace tabs"],
+.tabbar {
+  background: var(--nx-workspace-strip) !important;
+  border-color: var(--nx-border) !important;
+}
+
+/* general tabs */
+button[role="tab"],
+.tab,
+.workspace-tab,
+.lab-tab {
+  background: transparent !important;
+  color: var(--nx-text) !important;
+  border-color: var(--nx-border-soft) !important;
+}
+
+button[role="tab"][aria-selected="true"],
+.tab.active,
+.workspace-tab.active,
+.lab-tab.active,
+button[aria-pressed="true"] {
+  background: var(--nx-active) !important;
+  color: #f4f7f0 !important;
+  border-color: var(--nx-accent-soft) !important;
+}
+
+button[role="tab"]:hover,
+.tab:hover,
+.workspace-tab:hover,
+.lab-tab:hover {
+  background: var(--nx-hover) !important;
+}
+
+/* side panels */
+aside,
+.sidebar,
+.left-panel,
+.right-panel,
+.explorer-panel,
+.inspector-panel,
+.panel {
+  background: var(--nx-panel) !important;
+  border-color: var(--nx-border) !important;
+  color: var(--nx-text) !important;
+}
+
+/* secondary panel blocks / cards */
+.section-card,
+.panel-section,
+.inspector-section,
+.explorer-section,
+.readiness-card,
+.form-card {
+  background: var(--nx-panel-2) !important;
+  border-color: var(--nx-border-soft) !important;
+  color: var(--nx-text) !important;
+}
+
+/* toolbars and section headers */
+.toolbar,
+.map-toolbar,
+.subtoolbar,
+.panel-header,
+.section-header,
+.sticky-toolbar {
+  background: var(--nx-toolbar) !important;
+  border-color: var(--nx-border) !important;
+  color: var(--nx-text) !important;
+}
+
+/* map frame / central workspace surround */
+.map-frame,
+.viewport-frame,
+.viewport-shell,
+.canvas-frame,
+.workspace-canvas {
+  background: var(--nx-canvas-frame) !important;
+  border-color: var(--nx-border) !important;
+}
+
+/* buttons */
+button,
+.button {
+  border-color: var(--nx-border) !important;
+}
+
+button:hover,
+.button:hover {
+  background: var(--nx-hover) !important;
+}
+
+button.primary,
+.button-primary,
+button[type="submit"] {
+  background: var(--nx-active) !important;
+  border-color: var(--nx-accent-soft) !important;
+  color: #f4f7f0 !important;
+}
+
+button.primary:hover,
+.button-primary:hover,
+button[type="submit"]:hover {
+  background: var(--nx-active-2) !important;
+}
+
+/* inputs */
+input,
+select,
+textarea {
+  background: var(--nx-input) !important;
+  color: var(--nx-text) !important;
+  border-color: var(--nx-border-soft) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #93a08f !important;
+}
+
+/* headings */
+h1, h2, h3, h4, h5, h6,
+.section-title,
+.panel-title {
+  color: #edf2e8 !important;
+}
+
+/* muted/supporting text */
+small,
+.muted,
+.helper,
+.panel-note,
+.section-note,
+.status-note,
+.secondary-text {
+  color: var(--nx-muted) !important;
+}
+
+/* active chips / badges */
+.badge,
+.chip,
+.status-chip {
+  background: var(--nx-surface) !important;
+  border-color: var(--nx-border-soft) !important;
+  color: var(--nx-text) !important;
+}
+
+.badge.ready,
+.chip.ready,
+.status-ready {
+  background: #314732 !important;
+  border-color: #6b9361 !important;
+  color: #dcebd6 !important;
+}
+
+.badge.pending,
+.chip.pending,
+.status-pending {
+  background: #4a4731 !important;
+  border-color: #8f8754 !important;
+  color: #efe7bb !important;
+}
+
+/* bottom bars */
+.statusbar,
+.bottom-bar,
+.footer-bar,
+.timeline-shell,
+.timeline-bar {
+  background: var(--nx-topbar) !important;
+  border-color: var(--nx-border) !important;
+  color: var(--nx-text) !important;
+}
+
+/* separators */
+hr,
+.separator {
+  border-color: var(--nx-border-soft) !important;
+}
+
+/* icon tone consistency */
+svg {
+  color: currentColor;
+}
+
+/* IGNIS GREEN HIERARCHY END */
