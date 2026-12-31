@@ -4,3 +4,17 @@
 
 /* N03A: compact GIS controls */
 .geo-layer{border-bottom:1px solid var(--border);padding:6px 0 10px;overflow-wrap:anywhere}.geo-layer .layer{border:0}.geo-opacity{display:grid;gap:4px;margin:8px 0;font-size:12px;color:var(--muted)}.geo-opacity input{width:100%}.geo-actions,.geo-tools{display:flex;flex-wrap:wrap;gap:4px}.geo-actions button{font-size:11px;padding:4px 6px}.geo-attribute{display:grid;gap:3px;border-bottom:1px solid var(--border);padding:6px 0;font-size:12px;overflow-wrap:anywhere}.map-tools button[aria-pressed=true]{background:var(--selected);border-color:var(--strong-border)}
+
+/* N03A.1 — restrained, inline icon treatment. No geometry or panel layout changes. */
+.nexus-glyph{display:inline-block;flex:none;vertical-align:middle;pointer-events:none}
+.icon-label{display:inline-flex;align-items:center;gap:6px;min-width:0;vertical-align:middle}
+.icon-label>span{min-width:0}
+.tabs .nexus-glyph{color:var(--muted);width:16px;height:16px}
+.tabs button[aria-pressed=true] .nexus-glyph{color:var(--text)}
+.map-tools .nexus-glyph,.group-label .nexus-glyph,.field-stack label .nexus-glyph,summary .nexus-glyph{width:14px;height:14px}
+.group-label .nexus-glyph,.field-stack label .nexus-glyph,summary .nexus-glyph{color:var(--muted)}
+summary .icon-label{vertical-align:middle}
+.time-controls button .nexus-glyph{display:block;width:16px;height:16px}
+.check-item .icon-label{gap:4px}
+.check-item .nexus-glyph{width:13px;height:13px}
+.empty-state .nexus-glyph{color:var(--muted)}

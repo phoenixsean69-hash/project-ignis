@@ -17,3 +17,21 @@ test('invalid coordinates, CRS and open rings rejected',()=>{assert.throws(()=>p
 test('distance and area use geographic units',()=>{assert.ok(Math.abs(distance([0,0],[1,0])-111195)<10);assert.ok(Math.abs(length([[0,0],[1,0],[2,0]])-222390)<20);assert.ok(area([[0,0],[1,0],[1,1],[0,1]])>12e9);assert.equal(area([[0,0]]),0);});
 test('boundary closes and measurement stays a line',()=>{const p=[[31,-17],[32,-17],[32,-18]];assert.deepEqual(boundaryData(p,true).features[0].geometry.coordinates[0].at(-1),p[0]);assert.equal(boundaryData(p,false).features[0].geometry.type,'LineString');});
 test('saved layers validate and reorder',()=>{const a={id:'a',name:'A',source:'Local',visible:true,opacity:.5,data:parseGeoJSON(JSON.stringify(point(31,-17)))};const b={...a,id:'b'};const s=restoreGeo(JSON.stringify({layers:[a,b],boundary:[]}));assert.deepEqual(moveLayer(s.layers,'b',-1).map(x=>x.id),['b','a']);assert.throws(()=>restoreGeo(JSON.stringify({layers:[a,a],boundary:[]})));});
+
+test('workspace and tool icon mappings preserve accessible text',()=>{
+ const app=readFileSync('apps/lab/src/main.tsx','utf8');
+ const shared=readFileSync('apps/lab/src/workspaces/shared.tsx','utf8');
+ assert.match(app,/tabGlyphs\[t\]/); assert.match(app,/toolGlyphs\[t\]/);
+ assert.match(shared,/aria-hidden="true" focusable="false"/);
+ for(const label of ['First hour','Previous hour','Next hour','Last hour'])assert.ok(app.includes(`aria-label="${label}" title="${label}"`));
+});
+test('all literal glyph references resolve to an existing symbol or utility path',()=>{
+ const shared=readFileSync('apps/lab/src/workspaces/shared.tsx','utf8');
+ const sprite=readFileSync('packages/design-system/icons/sprite.svg','utf8');
+ const utility=new Set([...shared.matchAll(/^\s+(\w+):'/gm)].map(m=>m[1]));
+ const names=new Set([...sprite.matchAll(/id="nexus-([^"]+)"/g)].map(m=>m[1]));
+ for(const u of utility)names.add(u);
+ const files=['main.tsx',...readdirSync('apps/lab/src/workspaces').filter(x=>x.endsWith('.tsx')).map(x=>'workspaces/'+x)];
+ for(const file of files){const source=readFileSync('apps/lab/src/'+file,'utf8');for(const m of source.matchAll(/(?:<Glyph|<IconLabel) name="([^"]+)"|<EmptyState icon="([^"]+)"/g)){assert.ok(names.has(m[1]??m[2]),`${file}: ${m[1]??m[2]}`);}}
+ for(const name of ['terrain','simulation-run','wind-field','chart','model-validation','search','ruler','observed-perimeter','temperature','droplet','compass','calendar','file','check','clock'])assert.ok(names.has(name),name);
+});
