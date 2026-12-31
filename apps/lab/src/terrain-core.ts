@@ -22,13 +22,29 @@ export function prepareSelection(input:Coord[],maxSegments=96):Selection{
  // Remove redundant collinear vertices, but reject overlapping adjacent edges.
  let changed=true;while(changed&&p.length>3){changed=false;for(let i=0;i<p.length;i++){const a=p[(i+p.length-1)%p.length],c=p[(i+1)%p.length];if(Math.abs(cross(a,p[i],c))<EPS){if(!on(a,c,p[i]))throw Error('Boundary doubles back.');p.splice(i,1);changed=true;break;}}}
  if(Math.abs(signed(p))*width*height<100)throw Error('Boundary has insufficient area.');
- const n=Math.max(8,Math.min(128,Math.round(maxSegments)));const nx=Math.max(4,Math.round(n*width/Math.max(width,height))),ny=Math.max(4,Math.round(n*height/Math.max(width,height)));
+ const n=Math.max(8,Math.min(256,Math.round(maxSegments)));const nx=Math.max(4,Math.round(n*width/Math.max(width,height))),ny=Math.max(4,Math.round(n*height/Math.max(width,height)));
  return {boundary:b,west,east,south,north,width,height,nx,ny,polygon:p,ears:triangulate(p)};
 }
 export function worldPixel(lon:number,lat:number,z:number):P {const n=256*2**z;return [(lon+180)/360*n,(1-Math.asinh(Math.tan(lat*rad))/Math.PI)/2*n];}
 export function decodeHeight(r:number,g:number,b:number){return r*256+g+b/256-32768;}
-export function tilePlan(s:Selection){let result:Tile[]=[];let zoom=14;const desired=Math.max(s.width/s.nx,s.height/s.ny);for(;zoom>0;zoom--){const pixel=2*Math.PI*6378137*Math.cos((s.north+s.south)/2*rad)/(256*2**zoom);if(pixel<desired/2&&zoom>10)continue;const a=worldPixel(s.west,s.north,zoom),b=worldPixel(s.east,s.south,zoom);result=[];for(let y=Math.floor(a[1]/256);y<=Math.floor(b[1]/256);y++)for(let x=Math.floor(a[0]/256);x<=Math.floor(b[0]/256);x++)result.push({z:zoom,x,y,url:`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${zoom}/${x}/${y}.png`});if(result.length<=24)break;}
- return {zoom,tiles:result,pixelMeters:2*Math.PI*6378137*Math.cos((s.north+s.south)/2*rad)/(256*2**zoom)};
+// Pixel centres are at integer + 0.5 in Web Mercator world pixels.
+export function bilinearPixel(wx:number,wy:number,read:(x:number,y:number)=>number){
+ const x=wx-.5,y=wy-.5,ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy;
+ const a=read(ix,iy),b=read(ix+1,iy),c=read(ix,iy+1),d=read(ix+1,iy+1);
+ if(![a,b,c,d].every(Number.isFinite))throw Error('Source elevation missing.');
+ return (1-fy)*((1-fx)*a+fx*b)+fy*((1-fx)*c+fx*d);
+}
+export function tilePlan(s:Selection){
+ for(let zoom=14;zoom>=0;zoom--){
+  const a=worldPixel(s.west,s.north,zoom),b=worldPixel(s.east,s.south,zoom),n=2**zoom;
+  const x0=Math.max(0,Math.floor((a[0]-.5)/256)),x1=Math.min(n-1,Math.floor((Math.floor(b[0]-.5)+1)/256));
+  const y0=Math.max(0,Math.floor((a[1]-.5)/256)),y1=Math.min(n-1,Math.floor((Math.floor(b[1]-.5)+1)/256));
+  if((x1-x0+1)*(y1-y0+1)>24)continue;
+  const tiles:Tile[]=[];
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)tiles.push({z:zoom,x,y,url:`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${zoom}/${x}/${y}.png`});
+  return {zoom,tiles,pixelMeters:2*Math.PI*6378137*Math.cos((s.north+s.south)/2*rad)/(256*2**zoom)};
+ }
+ throw Error('Selection exceeds elevation tile budget.');
 }
 export function gridElevation(grid:number[],nx:number,ny:number,u:number,v:number){const x=Math.max(0,Math.min(nx,u*nx)),y=Math.max(0,Math.min(ny,v*ny)),ix=Math.min(nx-1,Math.floor(x)),iy=Math.min(ny-1,Math.floor(y)),fx=x-ix,fy=y-iy;const i=iy*(nx+1)+ix;return (1-fy)*((1-fx)*grid[i]+fx*grid[i+1])+fy*((1-fx)*grid[i+nx+1]+fx*grid[i+nx+2]);}
 function clip(poly:P[],axis:0|1,k:number,greater:boolean):P[]{const out:P[]=[];for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],inside=(q:P)=>greater?q[axis]>=k-EPS:q[axis]<=k+EPS,ia=inside(a),ib=inside(b);if(ia)out.push(a);if(ia!==ib){const t=(k-a[axis])/(b[axis]-a[axis]);const q:P=[a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])];q[axis]=k;out.push(q);}}return out;}
