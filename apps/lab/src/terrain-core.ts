@@ -54,3 +54,9 @@ export function meshSelection(s:Selection,grid:number[]):TerrainMesh{if(grid.len
  for(const ear of s.ears){const x0=Math.max(0,Math.floor(Math.min(...ear.map(p=>p[0]))*s.nx)),x1=Math.min(s.nx-1,Math.floor(Math.max(...ear.map(p=>p[0]))*s.nx)),y0=Math.max(0,Math.floor(Math.min(...ear.map(p=>p[1]))*s.ny)),y1=Math.min(s.ny-1,Math.floor(Math.max(...ear.map(p=>p[1]))*s.ny));for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const p=clip(clip(clip(clip(ear,0,x/s.nx,true),0,(x+1)/s.nx,false),1,y/s.ny,true),1,(y+1)/s.ny,false);for(let j=1;j+1<p.length;j++){const a=cross(p[0],p[j],p[j+1])/2;if(a<=EPS)continue;const i0=vertex(p[0]),i1=vertex(p[j]),i2=vertex(p[j+1]);if(i0===i1||i1===i2||i0===i2)continue;indices.push(i0,i2,i1);area+=a*s.width*s.height;}}}
  if(!indices.length)throw Error('Selected area is too narrow for a mesh.');return {positions,indices,min,max,area};}
 export function toObj(mesh:TerrainMesh,s:Selection){const lines=['# Ignis Nexus - Mapzen Terrain Tiles, '+SOURCE,'# Units: metres. X east, Y elevation, Z south. Approximate local equirectangular projection.',`# Origin longitude ${(s.west+s.east)/2}, latitude ${(s.south+s.north)/2}; vertical datum inherited from source.`];for(let i=0;i<mesh.positions.length;i+=3)lines.push(`v ${mesh.positions.slice(i,i+3).map(x=>x.toFixed(4)).join(' ')}`);for(let i=0;i<mesh.indices.length;i+=3)lines.push(`f ${mesh.indices.slice(i,i+3).map(x=>x+1).join(' ')}`);return lines.join('\n')+'\n';}
+
+// Conservative research default for SRTM-like terrain; not a source-specific accuracy claim.
+export function sourceAwareSegments(s:Selection, tilePixelMetres:number, nominalMetres=30){
+ if(!Number.isFinite(tilePixelMetres)||tilePixelMetres<=0||!Number.isFinite(nominalMetres)||nominalMetres<=0)throw Error('Invalid source spacing.');
+ return Math.max(8,Math.min(256,Math.ceil(Math.max(s.width,s.height)/Math.max(tilePixelMetres,nominalMetres))));
+}

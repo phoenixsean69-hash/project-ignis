@@ -14,3 +14,8 @@ export function imagePlan(s:SatelliteBounds){
 export type ImagePlan=ReturnType<typeof imagePlan>;
 // Texture is a north-up Web Mercator mosaic. Three.js CanvasTexture uses flipY=true.
 export function imageUV(s:SatelliteBounds,p:ImagePlan,x:number,z:number):[number,number]{const lon=s.west+(x/s.width+.5)*(s.east-s.west),lat=s.north-(z/s.height+.5)*(s.north-s.south);const [px,py]=imagePixel(lon,lat,p.z);return [(px-p.x0*256)/p.width,1-(py-p.y0*256)/p.height];}
+
+export function selectedImageRect(s:SatelliteBounds,p:ImagePlan){
+ const [x0,y0]=imagePixel(s.west,s.north,p.z),[x1,y1]=imagePixel(s.east,s.south,p.z);
+ return {x:x0-p.x0*256,y:y0-p.y0*256,width:x1-x0,height:y1-y0};
+}
